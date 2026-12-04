@@ -1,0 +1,49 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Главная - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="mt-4">Последние записи</h1>
+
+        {% for post in posts %}
+        <div class="card mb-4">
+            {% if post.image %}
+                <!-- Вывод картинки, если она есть -->
+                <img class="card-img-top" src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <!-- Заглушка, если картинки нет -->
+                <img class="card-img-top" src="https://via.placeholder.com/750x300" alt="...">
+            {% endif %}
+
+            <div class="card-body">
+                <div class="small text-muted mb-2">
+                    {{ post.category.name }} | {{ post.author }} | {{ post.created_at|date:"d M Y" }}
+                </div>
+                <h2 class="card-title">{{ post.title }}</h2>
+                <!-- Обрезаем текст до 200 символов для превью -->
+                <p class="card-text">{{ post.content|truncatewords:30 }}</p>
+                <a href="{{ post.get_absolute_url }}" class="btn btn-primary">Читать далее &rarr;</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info">Постов пока нет.</div>
+        {% endfor %}
+    </div>
+
+    <!-- Сайдбар с категориями из БД -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <h5 class="card-header">Категории</h5>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    {% for cat in Category.objects.all %}
+                        <li><a href="#">{{ cat.name }}</a> ({{ cat.posts.count }})</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

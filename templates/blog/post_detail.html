@@ -1,0 +1,30 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <article>
+            <header class="mb-4">
+                <h1 class="fw-bolder mb-1">{{ post.title }}</h1>
+                <div class="text-muted fst-italic mb-2">
+                    {{ post.category.name }} | {{ post.author }} | {{ post.created_at|date:"d F Y, H:i" }}
+                </div>
+            </header>
+
+            {% if post.image %}
+            <figure class="mb-4">
+                <img class="img-fluid rounded" src="{{ post.image.url }}" alt="{{ post.title }}" />
+            </figure>
+            {% endif %}
+
+            <section class="mb-5">
+                <!-- linebreaksbr добавляет переносы строк из текста -->
+                <p class="fs-5 mb-4">{{ post.content|linebreaksbr }}</p>
+            </section>
+        </article>
+    </div>
+    <!-- Сайдбар можно оставить пустым или повторить категории -->
+</div>
+{% endblock %}
